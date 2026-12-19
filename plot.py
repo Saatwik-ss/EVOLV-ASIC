@@ -37,3 +37,7 @@ b.set(title='Mapped circuits, lower is better',xlabel='LUT4 cells',ylabel='Logic
 b.legend(frameon=False,loc='upper right',fontsize=9)
 
 fig.savefig("results/figure.svg",metadata={'Date':None})
+
+# Normalize path whitespace for clean text diffs across plotting backends.
+svg = Path("results/figure.svg")
+svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines())+"\n")
