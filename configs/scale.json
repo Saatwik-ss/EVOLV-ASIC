@@ -1,0 +1,5 @@
+{
+  "width": 32, "budget": 28, "warm": 10, "pool": 12,
+  "seeds": [11, 23, 37],
+  "references": {"lut4": [450, 40]}
+}
