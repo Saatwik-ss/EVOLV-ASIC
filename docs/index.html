@@ -1,22 +1,75 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EVOLV-ASIC — Circuit search</title>
-<style>
-:root{font-family:system-ui,sans-serif;color:#eaf1fc;background:#09111f}*{box-sizing:border-box}body{margin:0}main{max-width:1050px;margin:auto;padding:36px 22px 70px}a{color:#85d9ff}nav{display:flex;justify-content:space-between;gap:20px;font-weight:700}h1{font-size:clamp(2.5rem,7vw,5.2rem);line-height:1;margin:80px 0 20px}h2{margin-top:55px}.lead{font-size:1.35rem;max-width:760px;color:#bfd0e5}.tag{color:#68e5c2;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:38px 0}.card,.panel{background:#14243a;border:1px solid #30465f;border-radius:16px;padding:22px}.card strong{font-size:2rem;display:block;color:#68e5c2}.card span,.note{color:#afc2d7}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}select{font:inherit;background:#0c192b;color:white;border:1px solid #55718c;border-radius:8px;padding:9px}.row{margin:20px 0}.row label{display:flex;justify-content:space-between;margin-bottom:6px}.track{background:#294058;border-radius:9px;height:22px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#23b8ad,#88e7c9)}img{width:100%;background:white;border-radius:12px;padding:12px}code{background:#1d324b;padding:3px 6px;border-radius:4px}footer{margin-top:50px;color:#afc2d7}
-</style>
-<main><nav><span>EVOLV-ASIC</span><a href="https://github.com/Saatwik-ss/EVOLV-ASIC" id="repo">Source repository ↗</a></nav>
-<p class="tag" style="margin-top:80px">Circuit design · search · mapping</p><h1>Learning where to put the carry.</h1>
-<p class="lead">An exact unsigned adder search tests circuit topologies under a fixed evaluation budget, then maps them to NAND2 and LUT4 fabrics. Explore the archived simulation results below.</p>
-<div class="grid"><div class="card"><strong>2,556</strong><span>verified evaluation records</span></div><div class="card"><strong>28</strong><span>saved frontier circuits</span></div><div class="card"><strong>2</strong><span>generic mapping targets</span></div></div>
-<h2>Compare search policies</h2><div class="panel"><div class="controls"><label for="target">Mapping target</label><select id="target"><option value="nand2">16-bit NAND2</option><option value="lut4">16-bit LUT4</option><option value="scale">32-bit LUT4</option></select></div><div id="chart"></div><p class="note">Bars show median dominated hypervolume across seeds. Larger is better within a target; scales differ across targets. Source: archived summary files.</p></div>
-<h2>See the full frontier</h2><img src="figure.svg" alt="Archived budget curve and mapped circuit frontier"><p class="note">Cell count and logic depth are abstract mapping metrics, not physical area or timing.</p>
-<h2>Run the simulation</h2><p>From the repository root, install NumPy and replay the archived records:</p><p><code>python -m pip install -r requirements.txt</code><br><br><code>python verify.py</code></p><p><a href="https://github.com/Saatwik-ss/EVOLV-ASIC#readme" id="readme">Methods, source, and all results ↗</a></p><footer>EVOLV-ASIC · Research prototype</footer></main>
-<script>
-const names={random:'Random',blind:'Unguided mutation',learned:'Learned proposal'};
-const chart=document.querySelector('#chart'),target=document.querySelector('#target');
-Promise.all([fetch('summary.json').then(r=>r.json()),fetch('scale-summary.json').then(r=>r.json())]).then(([main,scale])=>{
- const data={nand2:main.nand2,lut4:main.lut4,scale:scale.lut4};
- function render(){const hv=data[target.value].hv;const vals=Object.entries(names).map(([key,name])=>{const v=[...hv[key]].sort((a,b)=>a-b),mid=Math.floor(v.length/2);return {name,value:v.length%2?v[mid]:(v[mid-1]+v[mid])/2}});const max=Math.max(...vals.map(x=>x.value));chart.replaceChildren(...vals.map(x=>{let row=document.createElement('div');row.className='row';let label=document.createElement('label');label.textContent=x.name;let value=document.createElement('b');value.textContent=x.value.toLocaleString();label.append(value);let track=document.createElement('div');track.className='track';let bar=document.createElement('div');bar.className='bar';bar.style.width=(100*x.value/max)+'%';track.append(bar);row.append(label,track);return row}));}
- target.addEventListener('change',render);render();
-}).catch(()=>chart.textContent='Result data could not be loaded.');
-</script></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EVOLV-ASIC · Carry networks</title>
+  <meta name="description" content="Test 28 exact adders in your browser and inspect the tradeoff between cell count and logic depth.">
+  <link rel="stylesheet" href="drawing.css">
+  <script src="explorer.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./" aria-label="EVOLV-ASIC home">
+    <svg width="42" height="32" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+      <path d="M0 4h11l12 12h18M0 16h41M0 28h11l12-12M30 7l9 9-9 9"/>
+      <path stroke-width="6" d="M8 4h6M8 16h6M8 28h6"/>
+    </svg> EVOLV-ASIC
+  </a>
+  <nav><a href="#search">Search results</a><a href="https://github.com/Saatwik-ss/EVOLV-ASIC/blob/main/docs/method.md">Method ↗</a><a href="https://github.com/Saatwik-ss/EVOLV-ASIC">GitHub ↗</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1>Carry networks</h1>
+      <p>Try two hexadecimal numbers in any of 28 exact adders. Compare how many cells each circuit uses and how many layers the carry crosses.</p>
+    </div>
+    <label>Mapping target
+      <select id="target" disabled><option value="lut4">16-bit LUT4</option><option value="nand2">16-bit NAND2</option><option value="scale">32-bit LUT4</option></select>
+    </label>
+  </div>
+  <div id="notice" role="status">Loading the mapped circuits…</div>
+  <noscript>Enable JavaScript for the circuit explorer or use the archived results on GitHub.</noscript>
+  <div id="study" hidden>
+    <section class="board" aria-label="Logic simulator">
+      <div class="toolbar">
+        <div class="equation">
+          <label>A <input id="a" aria-label="Operand A, hexadecimal" value="4B97" spellcheck="false" autocomplete="off"></label>
+          <span>+</span>
+          <label>B <input id="b" aria-label="Operand B, hexadecimal" value="B5E2" spellcheck="false" autocomplete="off"></label>
+          <span class="answer">= <output id="sum" aria-label="Hexadecimal sum" for="a b"></output></span>
+        </div>
+        <button id="sample" type="button"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h3q2 0 4 4l2 3q2 3 5 3h3m-3-3 3 3-3 3M1 15h3l3-3m3-5q2-2 5-2h3m-3-3 3 3-3 3"/></svg>New inputs</button>
+      </div>
+      <div class="boardinfo"><span id="format"></span><span class="key"><i></i> High <i></i> Low</span></div>
+      <div class="paper"><svg id="net" role="img" aria-label="Input pairs along the top feed the logic cells. The bottom row shows output bits, least significant first."></svg></div>
+      <div class="spec">
+        <strong id="dimensions"></strong>
+        <div class="paging"><button id="prev" aria-label="Previous design">←</button><span id="position"></span><button id="next" aria-label="Next design">→</button></div>
+        <a id="hdl">View Verilog ↗</a>
+      </div>
+    </section>
+    <p class="caption">Each column starts with one pair of input bits. Squares are logic cells. Read the output from bit 0 on the left to the final carry on the right.</p>
+    <section id="search">
+      <div class="copy">
+        <h2>Cell count vs. depth</h2>
+        <p>Each dot marks a combination the search found. Select a blue point to inspect a design with the fewest cells found at its depth or shallower.</p>
+        <p id="detail"></p>
+        <label>Inspect a design<select id="design"></select></label>
+        <a class="back" href="#study">See its wiring ↑</a>
+      </div>
+      <figure><svg id="plot" role="img" aria-label="Mapped cells by logic depth, with the selected design outlined. Use the design menu to select a point."></svg>
+        <figcaption>Lower and further left is better. These are generic mapping costs. Physical area and delay depend on implementation.</figcaption>
+      </figure>
+    </section>
+    <section class="scores">
+      <div class="copy"><h2>Search by seed</h2><p id="scoreNote"></p><p>Hypervolume measures how much of the cost and depth range the designs cover. Higher scores are better within one target.</p></div>
+      <div><table><thead><tr><th>Seed</th><th>Random</th><th>Mutation</th><th>Learned</th></tr></thead><tbody id="scoreBody"></tbody></table>
+      <p class="caption">Archived search with a fixed intercept. Bold numbers mark the best score in each row.</p></div>
+    </section>
+  </div>
+</main>
+<footer><div><strong>Replay the archive</strong><p>Run with Python 3.11 from the repository root.</p></div><pre>python -m pip install -r requirements.txt
+python verify.py</pre><a href="https://github.com/Saatwik-ss/EVOLV-ASIC/tree/main/results">Study files ↗</a></footer>
+</body>
+</html>
