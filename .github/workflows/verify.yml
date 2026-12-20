@@ -17,6 +17,7 @@ jobs:
           sudo apt-get install -y yosys
           python -m pip install -r requirements.txt
           python -m unittest -v
+          python -O -m unittest -q
           python verify.py
           python verify.py --sat results/lut4/c66_d4.v
           python transfer.py

@@ -1,0 +1,112 @@
+{
+  "lut4": {
+    "hv": {
+      "random": [
+        11365.0,
+        11365.0,
+        11365.0
+      ],
+      "blind": [
+        11453.0,
+        11401.0,
+        11375.0
+      ],
+      "learned": [
+        11428.0,
+        11435.0,
+        11472.0
+      ]
+    },
+    "reference": [
+      450,
+      40
+    ],
+    "unique": 175,
+    "pooled_front": [
+      {
+        "cells": 111,
+        "levels": 21,
+        "seed": 11,
+        "method": "random",
+        "step": 1,
+        "label": "ripple"
+      },
+      {
+        "cells": 112,
+        "levels": 20,
+        "seed": 37,
+        "method": "learned",
+        "step": 16,
+        "label": "proposal"
+      },
+      {
+        "cells": 117,
+        "levels": 17,
+        "seed": 37,
+        "method": "learned",
+        "step": 17,
+        "label": "proposal"
+      },
+      {
+        "cells": 123,
+        "levels": 16,
+        "seed": 11,
+        "method": "learned",
+        "step": 23,
+        "label": "proposal"
+      },
+      {
+        "cells": 125,
+        "levels": 7,
+        "seed": 37,
+        "method": "learned",
+        "step": 21,
+        "label": "proposal"
+      },
+      {
+        "cells": 150,
+        "levels": 6,
+        "seed": 11,
+        "method": "blind",
+        "step": 13,
+        "label": "proposal"
+      },
+      {
+        "cells": 203,
+        "levels": 5,
+        "seed": 23,
+        "method": "learned",
+        "step": 26,
+        "label": "proposal"
+      }
+    ],
+    "paired_learned_minus": {
+      "random": {
+        "delta": [
+          63.0,
+          70.0,
+          107.0
+        ],
+        "median": 70.0,
+        "wins": 3,
+        "ties": 0
+      },
+      "blind": {
+        "delta": [
+          -25.0,
+          34.0,
+          97.0
+        ],
+        "median": 34.0,
+        "wins": 2,
+        "ties": 0
+      }
+    },
+    "warm_hv": 11365.0,
+    "warm_hv_by_seed": [
+      11365.0,
+      11365.0,
+      11365.0
+    ]
+  }
+}

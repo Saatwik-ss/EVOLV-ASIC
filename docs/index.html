@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVOLV-ASIC — Circuit search</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#eaf1fc;background:#09111f}*{box-sizing:border-box}body{margin:0}main{max-width:1050px;margin:auto;padding:36px 22px 70px}a{color:#85d9ff}nav{display:flex;justify-content:space-between;gap:20px;font-weight:700}h1{font-size:clamp(2.5rem,7vw,5.2rem);line-height:1;margin:80px 0 20px}h2{margin-top:55px}.lead{font-size:1.35rem;max-width:760px;color:#bfd0e5}.tag{color:#68e5c2;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:38px 0}.card,.panel{background:#14243a;border:1px solid #30465f;border-radius:16px;padding:22px}.card strong{font-size:2rem;display:block;color:#68e5c2}.card span,.note{color:#afc2d7}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}select{font:inherit;background:#0c192b;color:white;border:1px solid #55718c;border-radius:8px;padding:9px}.row{margin:20px 0}.row label{display:flex;justify-content:space-between;margin-bottom:6px}.track{background:#294058;border-radius:9px;height:22px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#23b8ad,#88e7c9)}img{width:100%;background:white;border-radius:12px;padding:12px}code{background:#1d324b;padding:3px 6px;border-radius:4px}footer{margin-top:50px;color:#afc2d7}
+</style>
+<main><nav><span>EVOLV-ASIC</span><a href="https://github.com/Saatwik-ss/EVOLV-ASIC" id="repo">Source repository ↗</a></nav>
+<p class="tag" style="margin-top:80px">Circuit design · search · mapping</p><h1>Learning where to put the carry.</h1>
+<p class="lead">An exact unsigned adder search tests circuit topologies under a fixed evaluation budget, then maps them to NAND2 and LUT4 fabrics. Explore the archived simulation results below.</p>
+<div class="grid"><div class="card"><strong>2,556</strong><span>verified evaluation records</span></div><div class="card"><strong>28</strong><span>saved frontier circuits</span></div><div class="card"><strong>2</strong><span>generic mapping targets</span></div></div>
+<h2>Compare search policies</h2><div class="panel"><div class="controls"><label for="target">Mapping target</label><select id="target"><option value="nand2">16-bit NAND2</option><option value="lut4">16-bit LUT4</option><option value="scale">32-bit LUT4</option></select></div><div id="chart"></div><p class="note">Bars show median dominated hypervolume across seeds. Larger is better within a target; scales differ across targets. Source: archived summary files.</p></div>
+<h2>See the full frontier</h2><img src="figure.svg" alt="Archived budget curve and mapped circuit frontier"><p class="note">Cell count and logic depth are abstract mapping metrics, not physical area or timing.</p>
+<h2>Run the simulation</h2><p>From the repository root, install NumPy and replay the archived records:</p><p><code>python -m pip install -r requirements.txt</code><br><br><code>python verify.py</code></p><p><a href="https://github.com/Saatwik-ss/EVOLV-ASIC#readme" id="readme">Methods, source, and all results ↗</a></p><footer>EVOLV-ASIC · Research prototype</footer></main>
+<script>
+const names={random:'Random',blind:'Unguided mutation',learned:'Learned proposal'};
+const chart=document.querySelector('#chart'),target=document.querySelector('#target');
+Promise.all([fetch('summary.json').then(r=>r.json()),fetch('scale-summary.json').then(r=>r.json())]).then(([main,scale])=>{
+ const data={nand2:main.nand2,lut4:main.lut4,scale:scale.lut4};
+ function render(){const hv=data[target.value].hv;const vals=Object.entries(names).map(([key,name])=>{const v=[...hv[key]].sort((a,b)=>a-b),mid=Math.floor(v.length/2);return {name,value:v.length%2?v[mid]:(v[mid-1]+v[mid])/2}});const max=Math.max(...vals.map(x=>x.value));chart.replaceChildren(...vals.map(x=>{let row=document.createElement('div');row.className='row';let label=document.createElement('label');label.textContent=x.name;let value=document.createElement('b');value.textContent=x.value.toLocaleString();label.append(value);let track=document.createElement('div');track.className='track';let bar=document.createElement('div');bar.className='bar';bar.style.width=(100*x.value/max)+'%';track.append(bar);row.append(label,track);return row}));}
+ target.addEventListener('change',render);render();
+}).catch(()=>chart.textContent='Result data could not be loaded.');
+</script></html>

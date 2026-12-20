@@ -1,0 +1,338 @@
+{
+  "nand2": {
+    "hv": {
+      "random": [
+        25807.0,
+        25753.0,
+        25676.0,
+        25667.0,
+        25384.0,
+        26278.0,
+        25551.0,
+        26494.0
+      ],
+      "blind": [
+        26182.0,
+        26350.0,
+        26020.0,
+        25554.0,
+        25893.0,
+        26089.0,
+        26060.0,
+        26690.0
+      ],
+      "learned": [
+        27242.0,
+        27278.0,
+        27251.0,
+        27080.0,
+        27429.0,
+        27340.0,
+        27132.0,
+        27374.0
+      ]
+    },
+    "reference": [
+      600,
+      96
+    ],
+    "unique": 861,
+    "pooled_front": [
+      {
+        "cells": 200,
+        "levels": 63,
+        "seed": 5,
+        "method": "random",
+        "step": 1,
+        "label": "ripple"
+      },
+      {
+        "cells": 208,
+        "levels": 59,
+        "seed": 5,
+        "method": "learned",
+        "step": 26,
+        "label": "proposal"
+      },
+      {
+        "cells": 215,
+        "levels": 55,
+        "seed": 17,
+        "method": "learned",
+        "step": 40,
+        "label": "proposal"
+      },
+      {
+        "cells": 221,
+        "levels": 51,
+        "seed": 17,
+        "method": "learned",
+        "step": 47,
+        "label": "proposal"
+      },
+      {
+        "cells": 228,
+        "levels": 47,
+        "seed": 5,
+        "method": "learned",
+        "step": 15,
+        "label": "proposal"
+      },
+      {
+        "cells": 232,
+        "levels": 45,
+        "seed": 41,
+        "method": "learned",
+        "step": 15,
+        "label": "proposal"
+      },
+      {
+        "cells": 239,
+        "levels": 43,
+        "seed": 67,
+        "method": "learned",
+        "step": 40,
+        "label": "proposal"
+      },
+      {
+        "cells": 243,
+        "levels": 39,
+        "seed": 29,
+        "method": "learned",
+        "step": 22,
+        "label": "proposal"
+      },
+      {
+        "cells": 250,
+        "levels": 35,
+        "seed": 17,
+        "method": "blind",
+        "step": 33,
+        "label": "proposal"
+      },
+      {
+        "cells": 262,
+        "levels": 31,
+        "seed": 29,
+        "method": "learned",
+        "step": 47,
+        "label": "proposal"
+      },
+      {
+        "cells": 270,
+        "levels": 30,
+        "seed": 5,
+        "method": "blind",
+        "step": 37,
+        "label": "proposal"
+      },
+      {
+        "cells": 290,
+        "levels": 27,
+        "seed": 17,
+        "method": "learned",
+        "step": 44,
+        "label": "proposal"
+      },
+      {
+        "cells": 316,
+        "levels": 26,
+        "seed": 53,
+        "method": "learned",
+        "step": 18,
+        "label": "proposal"
+      },
+      {
+        "cells": 343,
+        "levels": 24,
+        "seed": 89,
+        "method": "random",
+        "step": 26,
+        "label": "proposal"
+      },
+      {
+        "cells": 365,
+        "levels": 22,
+        "seed": 53,
+        "method": "learned",
+        "step": 48,
+        "label": "proposal"
+      },
+      {
+        "cells": 417,
+        "levels": 20,
+        "seed": 41,
+        "method": "learned",
+        "step": 48,
+        "label": "proposal"
+      }
+    ],
+    "paired_learned_minus": {
+      "random": {
+        "delta": [
+          1435.0,
+          1525.0,
+          1575.0,
+          1413.0,
+          2045.0,
+          1062.0,
+          1581.0,
+          880.0
+        ],
+        "median": 1480.0,
+        "wins": 8,
+        "ties": 0
+      },
+      "blind": {
+        "delta": [
+          1060.0,
+          928.0,
+          1231.0,
+          1526.0,
+          1536.0,
+          1251.0,
+          1072.0,
+          684.0
+        ],
+        "median": 1151.5,
+        "wins": 8,
+        "ties": 0
+      }
+    },
+    "warm_hv": 25382.5,
+    "warm_hv_by_seed": [
+      25474.0,
+      25474.0,
+      25282.0,
+      25314.0,
+      25384.0,
+      25282.0,
+      25381.0,
+      25558.0
+    ]
+  },
+  "lut4": {
+    "hv": {
+      "random": [
+        1652.0,
+        1652.0,
+        1660.0,
+        1652.0,
+        1652.0,
+        1652.0,
+        1652.0,
+        1667.0
+      ],
+      "blind": [
+        1656.0,
+        1655.0,
+        1652.0,
+        1662.0,
+        1663.0,
+        1658.0,
+        1652.0,
+        1665.0
+      ],
+      "learned": [
+        1693.0,
+        1686.0,
+        1707.0,
+        1677.0,
+        1681.0,
+        1693.0,
+        1676.0,
+        1691.0
+      ]
+    },
+    "reference": [
+      160,
+      20
+    ],
+    "unique": 851,
+    "pooled_front": [
+      {
+        "cells": 51,
+        "levels": 10,
+        "seed": 29,
+        "method": "learned",
+        "step": 19,
+        "label": "proposal"
+      },
+      {
+        "cells": 52,
+        "levels": 9,
+        "seed": 29,
+        "method": "learned",
+        "step": 22,
+        "label": "proposal"
+      },
+      {
+        "cells": 55,
+        "levels": 6,
+        "seed": 29,
+        "method": "learned",
+        "step": 23,
+        "label": "proposal"
+      },
+      {
+        "cells": 59,
+        "levels": 5,
+        "seed": 17,
+        "method": "learned",
+        "step": 26,
+        "label": "proposal"
+      },
+      {
+        "cells": 66,
+        "levels": 4,
+        "seed": 5,
+        "method": "learned",
+        "step": 13,
+        "label": "proposal"
+      }
+    ],
+    "paired_learned_minus": {
+      "random": {
+        "delta": [
+          41.0,
+          34.0,
+          47.0,
+          25.0,
+          29.0,
+          41.0,
+          24.0,
+          24.0
+        ],
+        "median": 31.5,
+        "wins": 8,
+        "ties": 0
+      },
+      "blind": {
+        "delta": [
+          37.0,
+          31.0,
+          55.0,
+          15.0,
+          18.0,
+          35.0,
+          24.0,
+          26.0
+        ],
+        "median": 28.5,
+        "wins": 8,
+        "ties": 0
+      }
+    },
+    "warm_hv": 1652.0,
+    "warm_hv_by_seed": [
+      1652.0,
+      1652.0,
+      1652.0,
+      1652.0,
+      1652.0,
+      1652.0,
+      1652.0,
+      1652.0
+    ]
+  }
+}

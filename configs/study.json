@@ -1,5 +1,6 @@
 {
   "width": 16, "budget": 48, "warm": 12, "pool": 20,
   "seeds": [5, 17, 29, 41, 53, 67, 79, 89],
+  "ridge_intercept": "fit",
   "references": {"nand2": [600, 96], "lut4": [160, 20]}
 }

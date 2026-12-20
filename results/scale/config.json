@@ -13,5 +13,6 @@
       450,
       40
     ]
-  }
+  },
+  "ridge_intercept": "fixed"
 }

@@ -22,5 +22,6 @@
       160,
       20
     ]
-  }
+  },
+  "ridge_intercept": "fixed"
 }
